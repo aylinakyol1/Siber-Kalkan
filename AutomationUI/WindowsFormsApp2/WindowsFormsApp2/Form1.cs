@@ -850,7 +850,7 @@ namespace WindowsFormsApp2
             };
             Label aciklama = new Label
             {
-                Text = "Kullanıcı seçip giriş yap. (Veritabanında şifre alanı yok)",
+                Text = "Kullanıcı seçip giriş yap.",
                 ForeColor = Cream,
                 Location = new Point(372, 252),
                 AutoSize = true
