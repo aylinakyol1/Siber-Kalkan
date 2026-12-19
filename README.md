@@ -50,7 +50,7 @@ Her iş bitince yanına `[x]` koydum, böylece nerede olduğumu takip edebiliyor
 - Kullanıcı, tür, senaryo, test kaydı ve hatırlatma ekranlarında ekleme/güncelleme/silme var. Rapor ekranında 8 hazır rapor SP'si seçilip çalıştırılır.
 - Tüm veri erişimi `CommandType.StoredProcedure` ile yapılır; C# tarafında SQL sorgusu yazılmadı.
 - Bağlantı dizesi kodun içinde değil, `App.config` dosyasında. SQL Server kapalıysa ham hata yerine anlaşılır bir uyarı gösterilir.
-- Koyu kırmızı tema kullanıldı. Windows %125 ölçeklemede de pencere ekranın dışına taşmıyor.
+- Windows %125 ölçeklemede de pencere ekranın dışına taşmıyor.
 
 ## Klasörler
 
