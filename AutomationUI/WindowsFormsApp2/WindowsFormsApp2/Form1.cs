@@ -136,6 +136,22 @@ namespace WindowsFormsApp2
 
             // Tasarımcıdan gelen ve çalışma anında eklenen tüm kutuları koyu temaya uyar.
             TemayaUyar(this);
+            BeyazButonlariUyar();
+        }
+
+        // Tasarımcıdan gelen üç CRUD butonu da Temizle gibi beyaz olsun.
+        private void BeyazButonlariUyar()
+        {
+            Button[] butonlar = { btnKulllaniciEkle, btnKullaniciGuncelle, btnKullaniciSil };
+            foreach (Button b in butonlar)
+            {
+                b.BackColor = Color.White;
+                b.ForeColor = Color.FromArgb(64, 0, 0);
+                b.FlatStyle = FlatStyle.Flat;
+                b.UseVisualStyleBackColor = false;
+                b.FlatAppearance.BorderColor = Color.FromArgb(213, 181, 109);
+                b.FlatAppearance.BorderSize = 1;
+            }
         }
 
         private static void TemayaUyar(Control kontrol)
@@ -367,16 +383,20 @@ namespace WindowsFormsApp2
 
         private static Button Buton(string text, int x, int y, int genislik = 115)
         {
-            return new Button
+            Button b = new Button
             {
                 Text = text,
                 Location = new Point(x, y),
                 Size = new Size(genislik, 30),
-                BackColor = PanelBg,
+                BackColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
-                ForeColor = Cream,
-                Cursor = Cursors.Hand
+                ForeColor = Color.FromArgb(64, 0, 0),
+                Cursor = Cursors.Hand,
+                UseVisualStyleBackColor = false
             };
+            b.FlatAppearance.BorderColor = Color.FromArgb(213, 181, 109);
+            b.FlatAppearance.BorderSize = 1;
+            return b;
         }
 
         private static CheckBox BayrakKutu(string text, int x, int y)
