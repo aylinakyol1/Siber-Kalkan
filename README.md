@@ -1,6 +1,6 @@
 # SiberKalkan
 
-Bu proje, siber güvenlik eğitimi için yaptığım veritabanı otomasyonu. SQL Server'da `SiberKalkan` adlı bir veritabanım var.
+Bu proje, siber güvenlik eğitimi için yaptığım siber güvenlik farkındalık otomasyonu. SQL Server'da `SiberKalkan` adlı bir veritabanım var. Arayüzü C# WinForms ile hazırladım.
 
 ## Veritabanı
 
@@ -34,7 +34,20 @@ Her iş bitince yanına `[x]` koydum, böylece nerede olduğumu takip edebiliyor
 - [x] 17.12 — İçeriği bozuk olan trigger dosyasını düzelttim.
 - [x] 17.12 — Bu README'yi yazdım.
 - [x] 17.12 — Projeyi GitHub'a yükledim. Commit'ler 09, 10, 16 ve 17 Aralık tarihlerinde.
-- [ ] Arayüzü bitirip çalışır halde sunuma götüreceğim.
+- [x] 20.12 — C# arayüzünü bitirdim, çalışır halde sunuma götüreceğim.
+- [x] 20.12 — Senaryo çözme ekranı, giriş/yetki, hata yönetimi ve form temizleme düzeltmelerini yaptım.
+- [x] 20.12 — README'yi son haline getirdim.
+
+## C# arayüzü (WindowsFormsApp2)
+
+- Ana sayfa: toplam kullanıcı, senaryo sayısı, doğru çözülen ve başarı oranı kartları; puan grafiği ve son işlemler listesi.
+- Menü: Genel Bakış, Kullanıcılar, Dolandırıcılık Türleri, Senaryolar, Test Kayıtları, Hatırlatmalar, Raporlar, Senaryo Çöz, Çıkış Yap.
+- Giriş: veritabanındaki kullanıcılardan biri seçilir. `Baş Muhafız` ve `Siber Uzman` rütbeleri yönetim yetkisine sahip; diğer rütbeler salt okunur ama senaryo çözebilir.
+- Senaryo Çöz: vaka metni okunur, "oltalama mı / güvenli mi" cevabı verilir. Doğruluk senaryodan, puan doğru/yanlış durumundan otomatik hesaplanır ve `sp_TestKaydiEkle` ile kaydedilir. Puan, doğru/yanlış sayısı ve işlem logu trigger'larla güncellenir.
+- Kullanıcı, tür, senaryo, test kaydı ve hatırlatma ekranlarında ekleme/güncelleme/silme var. Rapor ekranında 8 hazır rapor SP'si seçilip çalıştırılır.
+- Tüm veri erişimi `CommandType.StoredProcedure` ile yapılır; C# tarafında SQL sorgusu yazılmadı.
+- Bağlantı dizesi kodun içinde değil, `App.config` dosyasında. SQL Server kapalıysa ham hata yerine anlaşılır bir uyarı gösterilir.
+- Koyu kırmızı tema kullanıldı. Windows %125 ölçeklemede de pencere ekranın dışına taşmıyor.
 
 ## Klasörler
 
@@ -45,9 +58,6 @@ Her iş bitince yanına `[x]` koydum, böylece nerede olduğumu takip edebiliyor
 - `Indexes` — index scriptleri
 - `Özel Sorgular` — 6 özel sorgu
 - `Diagrams` / `Screenshots` — diyagram ve trigger test ekranları
-
-## Sunum öncesi
-
-SQL Server açık olacak. SSMS'te `SiberKalkan` veritabanının Tables, Stored Procedures, View ve Database Diagrams klasörleri açık duracak. Uygulama da çalışır halde olacak.
+- `AutomationUI` — otomasyon arayüzü dosyaları
 
 Repo: https://github.com/aylinakyol1/Siber-Kalkan
