@@ -1,5 +1,5 @@
-bin/
-obj/
 packages/
 .vs/
 *.user
+WindowsFormsApp2/bin/
+WindowsFormsApp2/obj/
