@@ -55,6 +55,7 @@ Her iş bitince yanına `[x]` koydum, böylece nerede olduğumu takip edebiliyor
 
 ## Arayüz ekran görüntüleri
 
+- Giriş Ekranı: ![Giriş Ekranı](Screenshots/GirisEkrani.png)
 - Genel Bakış: ![Genel Bakış](Screenshots/AnaSayfa.png)
 - Kullanıcı Yönetimi: ![Kullanıcı Yönetimi](Screenshots/KullaniciYonetimi.png)
 - Dolandırıcılık Türleri: ![Dolandırıcılık Türleri](Screenshots/DolandiricilikTurleri.png)
