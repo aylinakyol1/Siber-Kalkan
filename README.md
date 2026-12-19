@@ -16,6 +16,8 @@ Tablolarım:
 
 Diyagramı `Diagrams/SiberKalkan_Iliski_Diyagrami.PNG` dosyasına koydum. SQL tarafında da `SiberKalkanDiyagram` kaydı var.
 
+Tablolar, SP'ler, trigger'lar ve view'lar kurulduktan sonra `Database/OrnekVeri.sql` dosyasını çalıştırınca örnek kullanıcılar, senaryolar, test kayıtları ve hatırlatmalar gelir. Betiği tekrar çalıştırmak veri çoğaltmaz.
+
 ## Sırayla yaptıklarım
 
 Her iş bitince yanına `[x]` koydum, böylece nerede olduğumu takip edebiliyorum.
@@ -37,6 +39,7 @@ Her iş bitince yanına `[x]` koydum, böylece nerede olduğumu takip edebiliyor
 - [x] 20.12 — C# arayüzünü bitirdim, çalışır halde sunuma götüreceğim.
 - [x] 20.12 — Senaryo çözme ekranı, giriş/yetki, hata yönetimi ve form temizleme düzeltmelerini yaptım.
 - [x] 20.12 — README'yi son haline getirdim.
+- [x] 20.12 — Örnek veri betiğini ekledim.
 
 ## C# arayüzü (WindowsFormsApp2)
 
@@ -51,7 +54,7 @@ Her iş bitince yanına `[x]` koydum, böylece nerede olduğumu takip edebiliyor
 
 ## Klasörler
 
-- `Database` — tablolar
+- `Database` — tablolar ve örnek veri (`OrnekVeri.sql`)
 - `StoredProcedures` — 20 CRUD + 8 rapor SP'si
 - `Triggers` — 4 trigger
 - `View` — 8 view
