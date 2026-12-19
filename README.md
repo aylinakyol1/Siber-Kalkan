@@ -37,6 +37,7 @@ Her iş bitince yanına `[x]` koydum, böylece nerede olduğumu takip edebiliyor
 - [x] 20.12 — C# arayüzünü bitirdim, çalışır halde sunuma götüreceğim.
 - [x] 20.12 — Senaryo çözme ekranı, giriş/yetki, hata yönetimi ve form temizleme düzeltmelerini yaptım.
 - [x] 20.12 — README'yi son haline getirdim.
+- [x] 20.12 — README'ye görselleri ve çalıştırma adımlarını ekledim.
 
 ## C# arayüzü (WindowsFormsApp2)
 
@@ -59,5 +60,42 @@ Her iş bitince yanına `[x]` koydum, böylece nerede olduğumu takip edebiliyor
 - `Özel Sorgular` — 6 özel sorgu
 - `Diagrams` / `Screenshots` — diyagram ve trigger test ekranları
 - `AutomationUI` — otomasyon arayüzü dosyaları
+
+## Görseller
+
+### İlişki diyagramı
+
+![SiberKalkan ilişki diyagramı](Diagrams/SiberKalkan_Iliski_Diyagrami.PNG)
+
+### Trigger testleri
+
+INSERT:
+
+![Trigger INSERT testi](Screenshots/rigger_Insert_Test.png)
+
+UPDATE:
+
+![Trigger UPDATE testi](Screenshots/Trigger_Update_Test.png)
+
+DELETE:
+
+![Trigger DELETE testi](Screenshots/Trigger_Delete_Test.png)
+
+INSTEAD OF DELETE:
+
+![Trigger INSTEAD OF DELETE testi](Screenshots/Trigger_InsteadOfDelete_Test.png)
+
+## Nasıl çalıştırılır?
+
+GitHub'dan sadece kaynak kod iner, exe doğrudan açılmaz.
+
+1. Repoyu indir: **Code → Download ZIP** veya `git clone https://github.com/aylinakyol1/Siber-Kalkan.git`.
+2. SQL Server'ı aç, SSMS'te boş bir `SiberKalkan` veritabanı oluştur.
+3. Şunları sırayla çalıştır: `Database/SiberKalkan.sql`, `StoredProcedures/`, `Triggers/`, `View/`, `Indexes/`.
+4. Visual Studio 2022'de `AutomationUI/WindowsFormsApp2/WindowsFormsApp2.slnx` dosyasını aç. Eski VS sürümü `.slnx` açmıyorsa `AutomationUI/WindowsFormsApp2/WindowsFormsApp2/WindowsFormsApp2.csproj` dosyasını aç.
+5. NuGet paketleri otomatik iner, **F5** ile çalıştır.
+6. Giriş ekranından bir kullanıcı seç, **Senaryo Çöz** ekranından bir senaryoya cevap ver.
+
+`App.config` bağlantısı `Server=localhost;Database=SiberKalkan;Trusted_Connection=True` olduğu için SQL Server ve `SiberKalkan` veritabanı o bilgisayarda da kurulu olmalı. Kurulu değilse uygulama açılır ama veritabanı uyarısı gösterir.
 
 Repo: https://github.com/aylinakyol1/Siber-Kalkan
