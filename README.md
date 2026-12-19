@@ -40,6 +40,7 @@ Her iş bitince yanına `[x]` koydum, böylece nerede olduğumu takip edebiliyor
 - [x] 20.12 — Senaryo çözme ekranı, giriş/yetki, hata yönetimi ve form temizleme düzeltmelerini yaptım.
 - [x] 20.12 — README'yi son haline getirdim.
 - [x] 20.12 — Örnek veri betiğini ekledim.
+- [x] 20.12 — Arayüz ekran görüntülerini README'ye ekledim.
 
 ## C# arayüzü (WindowsFormsApp2)
 
@@ -52,6 +53,17 @@ Her iş bitince yanına `[x]` koydum, böylece nerede olduğumu takip edebiliyor
 - Bağlantı dizesi kodun içinde değil, `App.config` dosyasında. SQL Server kapalıysa ham hata yerine anlaşılır bir uyarı gösterilir.
 - Windows %125 ölçeklemede de pencere ekranın dışına taşmıyor.
 
+## Arayüz ekran görüntüleri
+
+- Genel Bakış: ![Genel Bakış](Screenshots/AnaSayfa.png)
+- Kullanıcı Yönetimi: ![Kullanıcı Yönetimi](Screenshots/KullaniciYonetimi.png)
+- Dolandırıcılık Türleri: ![Dolandırıcılık Türleri](Screenshots/DolandiricilikTurleri.png)
+- Senaryolar / Vakalar: ![Senaryolar](Screenshots/Senaryolar.png)
+- Test Kayıtları: ![Test Kayıtları](Screenshots/TestKayitlari.png)
+- Günlük Hatırlatmalar: ![Günlük Hatırlatmalar](Screenshots/Hatirlatmalar.png)
+- Raporlar: ![Raporlar](Screenshots/Raporlar.png)
+- Senaryo Çözme: ![Senaryo Çözme](Screenshots/SenaryoCozme.png)
+
 ## Klasörler
 
 - `Database` — tablolar ve örnek veri (`OrnekVeri.sql`)
@@ -60,7 +72,7 @@ Her iş bitince yanına `[x]` koydum, böylece nerede olduğumu takip edebiliyor
 - `View` — 8 view
 - `Indexes` — index scriptleri
 - `Özel Sorgular` — 6 özel sorgu
-- `Diagrams` / `Screenshots` — diyagram ve trigger test ekranları
+- `Diagrams` / `Screenshots` — diyagram, trigger test ekranları ve arayüz ekran görüntüleri
 - `AutomationUI` — otomasyon arayüzü dosyaları
 
 Repo: https://github.com/aylinakyol1/Siber-Kalkan
