@@ -21,7 +21,6 @@ namespace WindowsFormsApp2
         private static readonly Color Cream = Color.FromArgb(255, 245, 230);
         private static readonly Color PanelBg = Color.FromArgb(64, 16, 25);
 
-        private static readonly string[] YetkiliRutbeler = { "Baş Muhafız", "Siber Uzman" };
         private DataRow _aktifKullanici = null;
         private string _aktifRutbe = "";
         private readonly List<Control> _yonetimKontrolleri = new List<Control>();
@@ -902,9 +901,7 @@ namespace WindowsFormsApp2
             CozumKullaniciSec();
 
             MessageBox.Show("Hoş geldin " + SatirDeger(_aktifKullanici, "KullaniciAdi") +
-                "! Rutben: " + _aktifRutbe +
-                (_aktifRutbe == "Baş Muhafız" || _aktifRutbe == "Siber Uzman"
-                    ? "\nYönetim yetkin var." : "\nSalt okunur moddasın; senaryo çözebilirsin."));
+                "! Rutben: " + _aktifRutbe);
         }
 
         private void btnCikis_Click(object sender, EventArgs e)
@@ -921,12 +918,12 @@ namespace WindowsFormsApp2
 
         private void YetkiUygula()
         {
-            bool yetki = YetkiliRutbeler.Contains(_aktifRutbe);
-            foreach (Control kontrol in _yonetimKontrolleri) kontrol.Enabled = yetki;
+            // Yetki kısıtı kaldırıldı: giriş yapan her kullanıcı ekle/güncelle/sil yapabilir.
+            foreach (Control kontrol in _yonetimKontrolleri) kontrol.Enabled = true;
 
-            btnKulllaniciEkle.Enabled = yetki;
-            btnKullaniciGuncelle.Enabled = yetki;
-            btnKullaniciSil.Enabled = yetki;
+            btnKulllaniciEkle.Enabled = true;
+            btnKullaniciGuncelle.Enabled = true;
+            btnKullaniciSil.Enabled = true;
         }
 
         // ---------- Senaryo çözme ekranı ----------
