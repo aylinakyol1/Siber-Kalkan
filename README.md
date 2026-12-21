@@ -18,6 +18,8 @@ Diyagramı `Diagrams/SiberKalkan_Iliski_Diyagrami.PNG` dosyasına koydum. SQL ta
 
 Tablolar, SP'ler, trigger'lar ve view'lar kurulduktan sonra `Database/OrnekVeri.sql` dosyasını çalıştırınca örnek kullanıcılar, senaryolar, test kayıtları ve hatırlatmalar gelir. Betiği tekrar çalıştırmak veri çoğaltmaz.
 
+Rütbe artık puana göre otomatik güncelleniyor: 0-24 Çaylak, 25-49 Gözcü, 50-99 Koruyucu, 100-199 Siber Uzman, 200 ve üstü Baş Muhafız. `trg_TestKayitlari_RutbeGuncelle` trigger'ı test kaydı eklenince/güncellenince/silinince çalışır; rütbe değişimi de işlem loguna yazılır.
+
 ## Sırayla yaptıklarım
 
 Her iş bitince yanına `[x]` koydum, böylece nerede olduğumu takip edebiliyorum.
@@ -41,13 +43,14 @@ Her iş bitince yanına `[x]` koydum, böylece nerede olduğumu takip edebiliyor
 - [x] 20.12 — README'yi son haline getirdim.
 - [x] 20.12 — Örnek veri betiğini ekledim.
 - [x] 20.12 — Arayüz ekran görüntülerini README'ye ekledim.
+- [x] 21.12 — Puana göre otomatik rütbe yükseltme trigger'ını ekledim.
 
 ## C# arayüzü (WindowsFormsApp2)
 
 - Ana sayfa: toplam kullanıcı, senaryo sayısı, doğru çözülen ve başarı oranı kartları; puan grafiği ve son işlemler listesi.
 - Menü: Genel Bakış, Kullanıcılar, Dolandırıcılık Türleri, Senaryolar, Test Kayıtları, Hatırlatmalar, Raporlar, Senaryo Çöz, Çıkış Yap.
 - Giriş: veritabanındaki kullanıcılardan biri seçilir. Giriş yapan her kullanıcı ekleme/güncelleme/silme ve senaryo çözme butonlarını kullanabilir.
-- Senaryo Çöz: vaka metni okunur, "oltalama mı / güvenli mi" cevabı verilir. Doğruluk senaryodan, puan doğru/yanlış durumundan otomatik hesaplanır ve `sp_TestKaydiEkle` ile kaydedilir. Puan, doğru/yanlış sayısı ve işlem logu trigger'larla güncellenir.
+- Senaryo Çöz: vaka metni okunur, "oltalama mı / güvenli mi" cevabı verilir. Doğruluk senaryodan, puan doğru/yanlış durumundan otomatik hesaplanır ve `sp_TestKaydiEkle` ile kaydedilir. Toplam puan ve doğru/yanlış sayısı view'da hesaplanır; işlem logu ve rütbe güncellemesi trigger'larla yapılır.
 - Kullanıcı, tür, senaryo, test kaydı ve hatırlatma ekranlarında ekleme/güncelleme/silme var. Rapor ekranında 8 hazır rapor SP'si seçilip çalıştırılır.
 - Tüm veri erişimi `CommandType.StoredProcedure` ile yapılır; C# tarafında SQL sorgusu yazılmadı.
 - Bağlantı dizesi kodun içinde değil, `App.config` dosyasında. SQL Server kapalıysa ham hata yerine anlaşılır bir uyarı gösterilir.
@@ -69,7 +72,7 @@ Her iş bitince yanına `[x]` koydum, böylece nerede olduğumu takip edebiliyor
 
 - `Database` — tablolar ve örnek veri (`OrnekVeri.sql`)
 - `StoredProcedures` — 20 CRUD + 8 rapor SP'si
-- `Triggers` — 4 trigger
+- `Triggers` — 5 trigger
 - `View` — 8 view
 - `Indexes` — index scriptleri
 - `Özel Sorgular` — 6 özel sorgu
