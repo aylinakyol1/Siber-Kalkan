@@ -76,8 +76,6 @@ namespace WindowsFormsApp2
         private TextBox _turRisk = null;
         private TextBox _turOnlem = null;
 
-        private ComboBox _yeniRutbe = null;
-        private ComboBox _guncelRutbe = null;
         private ComboBox _raporSecim = null;
         private TextBox _raporTabloAdi = null;
         private readonly Dictionary<string, string> _raporSP = new Dictionary<string, string>
@@ -508,32 +506,6 @@ namespace WindowsFormsApp2
             pnlKullanicilar.Controls.Add(Etiket("Kullanıcı Adı", 30, 590, 90));
             pnlKullanicilar.Controls.Add(Etiket("E-posta", 120, 590, 80));
 
-            // Rütbe artık elle seçiliyor; SP'deki varsayılan "Çaylak"a mahkum değil.
-            string[] rutbeler = { "Çaylak", "Gözcü", "Koruyucu", "Siber Uzman", "Baş Muhafız" };
-            _yeniRutbe = new ComboBox
-            {
-                Location = new Point(510, 610),
-                Size = new Size(130, 22),
-                DropDownStyle = ComboBoxStyle.DropDownList
-            };
-            _guncelRutbe = new ComboBox
-            {
-                Location = new Point(510, 660),
-                Size = new Size(130, 22),
-                DropDownStyle = ComboBoxStyle.DropDownList
-            };
-            foreach (string rutbe in rutbeler)
-            {
-                _yeniRutbe.Items.Add(rutbe);
-                _guncelRutbe.Items.Add(rutbe);
-            }
-            _yeniRutbe.SelectedIndex = 0;
-            _guncelRutbe.SelectedIndex = 0;
-
-            pnlKullanicilar.Controls.Add(Etiket("Rütbe (yeni)", 510, 590, 120));
-            pnlKullanicilar.Controls.Add(_yeniRutbe);
-            pnlKullanicilar.Controls.Add(Etiket("Rütbe (güncel)", 510, 640, 130));
-            pnlKullanicilar.Controls.Add(_guncelRutbe);
         }
 
         // Dolandırıcılık türleri: mevcut tasarım panelinin altına CRUD alanları.
@@ -1336,13 +1308,11 @@ namespace WindowsFormsApp2
 
             Calistir("sp_KullaniciEkle",
                 P("@KullaniciAdi", kullaniciAdi),
-                P("@Eposta", eposta),
-                P("@Rutbe", _yeniRutbe.SelectedItem == null ? "Çaylak" : _yeniRutbe.SelectedItem.ToString()));
+                P("@Eposta", eposta));
 
             MessageBox.Show("Kullanıcı başarıyla eklendi!");
             txtYeniKullaniciAdi.Clear();
             txtYeniKullaniciEposta.Clear();
-            _yeniRutbe.SelectedIndex = 0;
             LoadKullanicilar();
             LoadDashboardStats();
         }
@@ -1360,9 +1330,8 @@ namespace WindowsFormsApp2
 
             if (BosMu(txtGuncelKullaniciAdi, "Kullanıcı adı") || BosMu(txtGuncelEposta, "E-posta")) return;
 
-            string rutbe = _guncelRutbe.SelectedItem == null
-                ? Deger(satir, "Rutbe")
-                : _guncelRutbe.SelectedItem.ToString();
+            // Rütbe alanı kaldırıldı; mevcut rütbe korunarak gönderiliyor.
+            string rutbe = Deger(satir, "Rutbe");
 
             Calistir("sp_KullaniciGuncelle",
                 P("@KullaniciID", kullaniciID),
@@ -1383,21 +1352,12 @@ namespace WindowsFormsApp2
                 DataGridViewRow satir = dgvKullanicilar.SelectedRows[0];
                 txtGuncelKullaniciAdi.Text = Deger(satir, "KullaniciAdi");
                 txtGuncelEposta.Text = Deger(satir, "Eposta");
-
-                string rutbe = Deger(satir, "Rutbe");
-                if (_guncelRutbe.Items.Contains(rutbe)) _guncelRutbe.SelectedItem = rutbe;
-                else if (rutbe.Length > 0)
-                {
-                    _guncelRutbe.Items.Add(rutbe);
-                    _guncelRutbe.SelectedItem = rutbe;
-                }
             }
             else
             {
                 // Seçim kalkınca eski kullanıcı bilgileri kutuda kalmasın.
                 txtGuncelKullaniciAdi.Clear();
                 txtGuncelEposta.Clear();
-                if (_guncelRutbe.Items.Count > 0) _guncelRutbe.SelectedIndex = 0;
             }
         }
 
